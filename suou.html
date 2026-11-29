@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朱膳寺 朱桜 | 癒しの国での日常</title>
+
+<style>
+:root {
+    --main: #A94A50;
+    --light: #E8C7C9;
+    --pale: #F8EEEE;
+    --text: #594344;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background: #F7F7EF;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+header {
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.site-logo {
+    width: min(80%, 500px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin: 25px 0 40px;
+}
+
+.page-title h1 {
+    color: var(--main);
+    font-size: 30px;
+    margin-bottom: 0;
+}
+
+.page-title p {
+    color: #8295A3;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    align-items: start;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(50, 75, 95, 0.07);
+}
+
+.sheet {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+.profile-info h2 {
+    color: var(--main);
+    border-bottom: 2px solid var(--light);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #E8EDF0;
+    text-align: left;
+}
+
+th {
+    color: var(--main);
+    width: 32%;
+    font-weight: 600;
+}
+
+.section {
+    margin-top: 45px;
+}
+
+.section h2 {
+    color: var(--main);
+    border-left: 5px solid var(--main);
+    padding-left: 13px;
+    margin-bottom: 20px;
+}
+
+.intro, .voice {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(50, 75, 95, 0.05);
+}
+
+.voice {
+    background: var(--pale);
+    color: var(--main);
+    font-size: 18px;
+}
+
+/* CHARACTER STORY */
+.story-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(50, 75, 95, 0.05);
+}
+
+.story-title {
+    text-align: center;
+    color: var(--main);
+    font-size: 23px;
+    margin: 0 0 8px;
+}
+
+.story-author {
+    text-align: center;
+    color: #8295A3;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.story-body {
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+.story-body p {
+    margin: 0 0 20px;
+}
+
+.story-end {
+    text-align: center;
+    color: var(--main);
+    margin-top: 35px !important;
+    letter-spacing: 2px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.gallery img:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(50, 75, 95, 0.18);
+}
+
+.back {
+    display: block;
+    width: fit-content;
+    margin: 45px auto 25px;
+    padding: 10px 28px;
+    border-radius: 30px;
+    background: var(--main);
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.back:hover {
+    opacity: 0.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 25, 35, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+@media (max-width: 650px) {
+    .profile {
+        grid-template-columns: 1fr;
+    }
+
+    .sheet {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .page-title h1 {
+        font-size: 25px;
+    }
+
+    .story-card {
+        padding: 22px 18px;
+    }
+
+    .story-title {
+        font-size: 20px;
+    }
+}
+
+.character-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.character-nav a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.character-nav .prev,
+.character-nav .back {
+    background: #F0E5E5;
+    color: #765154;
+}
+
+.character-nav .back {
+    margin: 0;
+}
+
+.character-nav .next {
+    background: var(--main);
+    color: white;
+}
+
+.character-nav a:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+@media (max-width: 650px) {
+    .character-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .character-nav a {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 14px;
+    }
+}
+
+/* TOPへ戻るボタン */
+#back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--main);
+    color: #FFFFFF;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+</style>
+</head>
+
+<body>
+
+<button id="back-to-top" aria-label="ページの一番上へ戻る">
+    ↑
+</button>
+
+<script>
+document.getElementById("back-to-top").addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
+
+<header>
+    <img src="images/logo.png" alt="癒しの国での日常" class="site-logo">
+</header>
+
+<main>
+
+    <div class="page-title">
+        <h1>朱膳寺 朱桜</h1>
+        <p>SHUZENJI SUOU</p>
+    </div>
+
+    <section class="profile">
+        <div>
+            <img
+                src="images/characters/yumemi/sheets/main/スオウ.jpg"
+                alt="朱桜のキャラクターシート"
+                class="sheet">
+        </div>
+
+        <div class="profile-info">
+            <h2>PROFILE</h2>
+
+            <table>
+                <tr><th>名前</th><td>朱膳寺 朱桜</td></tr>
+                <tr><th>モチーフ</th><td>赤色</td></tr>
+                <tr><th>種族</th><td>人間</td></tr>
+                <tr><th>年齢</th><td>23歳</td></tr>
+                <tr><th>身長</th><td>179cm</td></tr>
+                <tr><th>出身地</th><td>夢見街</td></tr>
+                <tr><th>誕生日</th><td>11月19日</td></tr>
+                <tr><th>職業</th><td>小説家</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>INTRODUCTION</h2>
+        <div class="intro">
+            <p>夢見街で有名な小説家。</p>
+            <p>気まぐれで、普段はだらけていることが多い。</p>
+            <p>しかし、何故か締切だけは必ず守る。</p>
+            <p>細かい描写や、人物それぞれの心理状態を鮮やかに美しく描くことを得意としている。</p>
+            <p>ヘビースモーカー。妻は編集者で、彼の原稿を毎回編集している。</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>SAMPLE VOICE</h2>
+        <div class="voice">
+            「あはは…締切守ってるから許してよ」
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>CHARACTER STORY</h2>
+
+        <div class="story-card">
+            <h3 class="story-title">『赤く揺れる心理と物語。』</h3>
+            <div class="story-author">朱膳寺 朱桜</div>
+
+            <div class="story-body">
+
+                <p>
+                    夢見街の有名な小説家といえば朱膳寺朱桜と言われるほどで。
+                </p>
+
+                <p>
+                    この街では、彼の本がたくさん出ていた。
+                </p>
+
+                <p>
+                    しかし、当の本人は、そんな事興味なかった。
+                </p>
+
+                <p>
+                    庭のある家、書斎で、タバコを吸いながら、小説を書いていた。
+                </p>
+
+                <p>
+                    朱桜「…はぁ…」
+                </p>
+
+                <p>
+                    ちなみに、嫁は編集をしていて、彼の原稿を、毎回編集していた。
+                </p>
+
+                <p>
+                    しかし彼は、ほぼだらけていた。
+                </p>
+
+                <p>
+                    だが何故か、締切を守る。
+                </p>
+
+                <p>
+                    よくわからないやつである。
+                </p>
+
+                <p>
+                    嫁からも、「本当によくわからない人よ」って言ってるほどだ。
+                </p>
+
+                <p>
+                    書斎にいると思えば、居なかったりと、
+                </p>
+
+                <p>
+                    どこに行ったかと思えば、いつの間にか帰ってきて、書いてるし。
+                </p>
+
+                <p>
+                    それでも、人気なのは、小説の書き方だっただろう。
+                </p>
+
+                <p>
+                    細かい描写、それぞれの人物の心理状態。
+                </p>
+
+                <p>
+                    鮮やかに、美しく描かれていた。
+                </p>
+
+                <p>
+                    彼は、何をこだわってるんだろうか？
+                </p>
+
+                <p>
+                    それは、________
+                </p>
+
+                <p>
+                    ┈┈┈┈┈┈┈┈┈┈
+                </p>
+
+                <p>
+                    ある日のこと。
+                </p>
+
+                <p>
+                    とある家からの依頼でお話を伺いに行ったときのこと。
+                </p>
+
+                <p>
+                    その頃は、まだ彼の本は、今のように人気じゃなかった。
+                </p>
+
+                <p>
+                    何なら、まだ細かい描写などが少なかった、一般的なもので。
+                </p>
+
+                <p>
+                    そこに居た、とある女性。
+                </p>
+
+                <p>
+                    まだ幼い見た目のお嬢様だった。
+                </p>
+
+                <p>
+                    彼女の父は、「君のファンだ。君にお願いがあるらしいから、呼ばせてもらった。」
+                </p>
+
+                <p>
+                    と言われた。
+                </p>
+
+                <p>
+                    彼は「ありがとうございます」とお礼をいい、
+                </p>
+
+                <p>
+                    応接間で話を聞いていた。
+                </p>
+
+                <p>
+                    その時、彼女は「もっと貴方様の小説は、いいものになると思います。例えば人々の抱えた心理が、分かればきっと深みが現れるでしょう。貴方様にはそれを書ける力があります。」
+                </p>
+
+                <p>
+                    こう言ってくれた。
+                </p>
+
+                <p>
+                    彼は、ずっと悩んでいたことが解決したみたいにスッキリしたのである。
+                </p>
+
+                <p>
+                    そうなにか足りなかったんだ。
+                </p>
+
+                <p>
+                    人々の抱えた心の声、素直な気持ちが、
+                </p>
+
+                <p>
+                    何なら言ってちゃってもいいんだと。
+                </p>
+
+                <p>
+                    それからは、今のような書き方を続けると
+                </p>
+
+                <p>
+                    徐々に注目されるようになった。
+                </p>
+
+                <p>
+                    しかし彼は、注目などは興味ない。
+                </p>
+
+                <p>
+                    むしろ自分が納得する物ができたと喜んでいただけだった。
+                </p>
+
+                <p>
+                    今も、それは変わらず、自分の納得出来るものを
+                </p>
+
+                <p>
+                    更新してくだけと認識してる。
+                </p>
+
+                <p>
+                    これからも、彼の心に揺れる温かな光と、綺麗な物語を紡いでく。
+                </p>
+
+                <p>
+                    朱膳寺朱桜、キャラクターストーリー。
+                </p>
+
+                <p class="story-end">End.</p>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>GALLERY</h2>
+        <div class="gallery">
+            <img src="images/characters/yumemi/gallery/suou/suou_01.jpg" alt="朱桜のイラスト1" onclick="openLightbox(this.src)">
+            <img src="images/characters/yumemi/gallery/suou/suou_02.jpg" alt="朱桜のイラスト2" onclick="openLightbox(this.src)">
+            <img src="images/characters/yumemi/gallery/suou/suou_03.png" alt="朱桜のイラスト3" onclick="openLightbox(this.src)">
+            <img src="images/characters/yumemi/gallery/suou/suou_04.png" alt="朱桜のイラスト4" onclick="openLightbox(this.src)">
+        </div>
+    </section>
+
+    <div class="character-nav">
+        <a href="lixia.html" class="prev">← 前のキャラクター：葉 麗霞</a>
+        <a href="residents.html" class="back">住人名鑑へ戻る</a>
+        <a href="sakura.html" class="next">次のキャラクター：春島 桜 →</a>
+    </div>
+
+</main>
+
+<footer>
+    癒しの国での日常
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-image" src="" alt="拡大画像">
+</div>
+
+<script>
+function openLightbox(src) {
+    document.getElementById("lightbox-image").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>

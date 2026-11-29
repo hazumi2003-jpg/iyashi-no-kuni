@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>春島 桜 | 癒しの国での日常</title>
+
+<style>
+:root {
+    --main: #C87991;
+    --light: #F3DCE4;
+    --pale: #FDF1F5;
+    --text: #59434B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background: #F7F7EF;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+header {
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.site-logo {
+    width: min(80%, 500px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin: 25px 0 40px;
+}
+
+.page-title h1 {
+    color: var(--main);
+    font-size: 30px;
+    margin-bottom: 0;
+}
+
+.page-title p {
+    color: #B58A99;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    align-items: start;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(95, 55, 70, 0.07);
+}
+
+.sheet {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+.profile-info h2 {
+    color: var(--main);
+    border-bottom: 2px solid var(--light);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #F0E6EA;
+    text-align: left;
+}
+
+th {
+    color: var(--main);
+    width: 32%;
+    font-weight: 600;
+}
+
+.section {
+    margin-top: 45px;
+}
+
+.section h2 {
+    color: var(--main);
+    border-left: 5px solid var(--main);
+    padding-left: 13px;
+    margin-bottom: 20px;
+}
+
+.intro, .voice {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(95, 55, 70, 0.05);
+}
+
+.voice {
+    background: var(--pale);
+    color: #986075;
+    font-size: 18px;
+}
+
+/* CHARACTER STORY */
+.story-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(95, 55, 70, 0.05);
+}
+
+.story-title {
+    text-align: center;
+    color: var(--main);
+    font-size: 23px;
+    margin: 0 0 8px;
+}
+
+.story-author {
+    text-align: center;
+    color: #B58A99;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.story-body {
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+.story-body p {
+    margin: 0 0 20px;
+}
+
+.story-end {
+    text-align: center;
+    color: var(--main);
+    margin-top: 35px !important;
+    letter-spacing: 2px;
+}
+
+.character-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.character-nav a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.character-nav .prev,
+.character-nav .back {
+    background: #F3E6EB;
+    color: #956477;
+}
+
+.character-nav .back {
+    margin: 0;
+}
+
+.character-nav a:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* TOPへ戻るボタン */
+#back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #C87991;
+    color: #FFFFFF;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 650px) {
+    .profile {
+        grid-template-columns: 1fr;
+    }
+
+    .sheet {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .page-title h1 {
+        font-size: 25px;
+    }
+
+    .story-card {
+        padding: 22px 18px;
+    }
+
+    .story-title {
+        font-size: 20px;
+    }
+
+    .character-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .character-nav a {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="back-to-top" aria-label="ページの一番上へ戻る">
+    ↑
+</button>
+
+<script>
+document.getElementById("back-to-top").addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
+
+<header>
+    <img src="images/logo.png" alt="癒しの国での日常" class="site-logo">
+</header>
+
+<main>
+
+    <div class="page-title">
+        <h1>春島 桜</h1>
+        <p>HARUJIMA SAKURA</p>
+    </div>
+
+    <section class="profile">
+        <div>
+            <img
+                src="images/characters/yumemi/sheets/main/サクラ.jpg"
+                alt="春島 桜のキャラクターシート"
+                class="sheet">
+        </div>
+
+        <div class="profile-info">
+            <h2>PROFILE</h2>
+
+            <table>
+                <tr><th>名前</th><td>春島 桜</td></tr>
+                <tr><th>モチーフ</th><td>花・桜</td></tr>
+                <tr><th>種族</th><td>人間</td></tr>
+                <tr><th>年齢</th><td>21歳</td></tr>
+                <tr><th>身長</th><td>163cm</td></tr>
+                <tr><th>出身地</th><td>夢見街</td></tr>
+                <tr><th>誕生日</th><td>4月1日</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>INTRODUCTION</h2>
+        <div class="intro">
+            <p>桜のように美しいお嬢様。</p>
+            <p>豪邸に暮らす、気品高く美しい女性。</p>
+            <p>優しい顔立ちをしているが、怒ると怖い一面もある。</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>SAMPLE VOICE</h2>
+        <div class="voice">
+            「あら、こんにちは。今日も元気ね。」
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>CHARACTER STORY</h2>
+
+        <div class="story-card">
+            <h3 class="story-title">『春に舞う花びらのように。』</h3>
+            <div class="story-author">春島 桜</div>
+
+            <div class="story-body">
+
+                <p>
+                    夢見街には、有名な豪邸の家があった。
+                </p>
+
+                <p>
+                    それは春島家。
+                </p>
+
+                <p>
+                    そこに居た、お嬢様は、美しく優しい方だった。
+                </p>
+
+                <p>┈┈┈┈┈┈┈┈┈┈</p>
+
+                <p>
+                    幼い頃
+                </p>
+
+                <p>
+                    父の書斎で色んな本を読むのが趣味だった彼女は、
+                </p>
+
+                <p>
+                    今日も、大きな本棚を眺め、気になるものを探していた。
+                </p>
+
+                <p>
+                    ふと、目に入った本を選び、手に取ると、
+                </p>
+
+                <p>
+                    まだ知らない名前の本だった。
+                </p>
+
+                <p>
+                    夢見街は、色んな作家がいて、とても賑わっていた。
+                </p>
+
+                <p>
+                    だから、色んな人のが読めるのが彼女にとっては楽しみだった。
+                </p>
+
+                <p>
+                    父は、よく色々と本を買っては置いていたので、
+                </p>
+
+                <p>
+                    まだまだ新しいのが増えてく。
+                </p>
+
+                <p>
+                    これもきっと新しい人の作家さんでしょう？
+                </p>
+
+                <p>
+                    名前には、「朱膳寺朱桜」と書いていた。
+                </p>
+
+                <p>
+                    本を開き読み始めると、それは、今までの人とは違う雰囲気を、
+                </p>
+
+                <p>
+                    感じて、とても気に入ってしまった。
+                </p>
+
+                <p>
+                    この人の他の話が気になるようになった。
+                </p>
+
+                <p>
+                    彼女は、父にお願いをした。
+                </p>
+
+                <p>
+                    「朱膳寺様の本をもっと知りたい」と
+                </p>
+
+                <p>
+                    父は、わかったと言ってくれ、後日には、
+                </p>
+
+                <p>
+                    過去作の本も買ってくれた。
+                </p>
+
+                <p>
+                    探すのは大変だったぞって言われ、
+                </p>
+
+                <p>
+                    大切に読んだ。
+                </p>
+
+                <p>
+                    まだ有名じゃないのと、もっとこうしたらいい感じになるところがあったので、
+                </p>
+
+                <p>
+                    いつかは本人に伝えたいと思うようになった。
+                </p>
+
+                <p>
+                    そんなある日、父は、こう言ってきた。
+                </p>
+
+                <p>
+                    「朱膳寺様を呼んで、君が思うことを伝えたらどうだ。彼は、きっといい人になるだろう。」
+                </p>
+
+                <p>
+                    それは本当に嬉しかった。
+                </p>
+
+                <p>
+                    そしてその日が来て、
+                </p>
+
+                <p>
+                    彼に、伝えたいことを伝えた。
+                </p>
+
+                <p>
+                    「貴方様には、それを書ける力があります。」
+                </p>
+
+                <p>
+                    彼は、ハッとした顔をして、
+                </p>
+
+                <p>
+                    お礼を伝えた。
+                </p>
+
+                <p>
+                    その後は、他愛もない話をして、
+                </p>
+
+                <p>
+                    彼はいい表情で帰っていった。
+                </p>
+
+                <p>
+                    やはり、少し悩んでいたんでしょう。
+                </p>
+
+                <p>
+                    それが解決して良かったと、彼女は思いました。
+                </p>
+
+                <p>
+                    その後は彼の作品が注目されるようになった。
+                </p>
+
+                <p>
+                    彼女は、とても嬉しく思った。
+                </p>
+
+                <p>
+                    もっと朱膳寺様の本を読めると。
+                </p>
+
+                <p>
+                    そんな今は、彼とは、時々出会い、話をする友人となっていた。
+                </p>
+
+                <p>
+                    桜「また悩みがあれば教えてください。私がまた提案しますよ。」
+                </p>
+
+                <p>
+                    朱桜「あはは…ずいぶんとお世話になってるから、大丈夫だ。まあ、最近は特にないが、相変わらず妻がうるさくてね。そんなところも可愛いけどな。」
+                </p>
+
+                <p>
+                    桜「まあ！楽しそうで何より。」
+                </p>
+
+                <p>
+                    縁側に座り、楽しく会話をしていた。
+                </p>
+
+                <p>┈┈┈┈┈┈┈┈┈┈</p>
+
+                <p>
+                    彼女は、夢見街の住民とも仲良かった。
+                </p>
+
+                <p>
+                    とても優しい顔を、話を聞き、本で蓄えた知識を、
+                </p>
+
+                <p>
+                    時にはアドバイスとして、話し、彼女は、
+                </p>
+
+                <p>
+                    この街の有名人となる。
+                </p>
+
+                <p>
+                    桜が舞うこの街で、美しく、優しいあの子に。
+                </p>
+
+                <p>
+                    皆は助けられていた。
+                </p>
+
+                <p>
+                    春島桜。キャラクターストーリー。
+                </p>
+
+                <p class="story-end">End.</p>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="character-nav">
+        <a href="suou.html" class="prev">← 前のキャラクター：朱膳寺 朱桜</a>
+        <a href="residents.html" class="back">住人名鑑へ戻る</a>
+    </div>
+
+</main>
+
+<footer>
+    癒しの国での日常
+</footer>
+
+</body>
+</html>
