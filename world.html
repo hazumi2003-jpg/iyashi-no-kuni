@@ -148,6 +148,104 @@ html {
     }
 }
 
+/* HISTORY｜時代の移り変わり */
+
+.history-section {
+    margin: 45px 0;
+}
+
+.history-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.history-title p {
+    color: #78977c;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.history-title h2 {
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.history-card {
+    background: #fffef8;
+    border: 1px solid #d5e3d4;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 22px 0;
+    line-height: 2;
+}
+
+.history-card h3 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.history-card p {
+    font-size: 14px;
+}
+
+.history-event {
+    border-left: 3px solid #d5e3d4;
+    padding-left: 15px;
+    margin: 18px 0;
+}
+
+.history-event strong {
+    display: block;
+    font-size: 14px;
+}
+
+.history-event span {
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .history-card {
+        padding: 18px;
+    }
+}
+
+/* 時代の長さを表すバー */
+
+.era-bar {
+    width: 100%;
+    height: 13px;
+    border-radius: 20px;
+    margin: 12px 0 18px;
+    overflow: hidden;
+}
+
+.era-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+}
+
+.era-kishin {
+    background: #8b83b8;
+}
+
+.era-genso {
+    background: #78956c;
+}
+
+.era-boki {
+    background: #c6a65b;
+}
+
+.era-senki {
+    background: #b96d69;
+}
+
+.era-seian {
+    background: #79a98b;
+}
+
   </style>
 </head>
 
@@ -204,15 +302,20 @@ document.getElementById("back-to-top").addEventListener("click", function() {
 <section class="country">
   <h2>フィルマ島</h2>
   <p>
-    神紀時代から空に浮かび続けている、不思議な島。
-    <br>
-    かつては数多くの神々や天使たちが暮らしており、
-    神聖な存在が集う場所として知られていた。
-    <br>
-    静安時代を迎えた現在では、天使たちが主な住人となっている。
-    島の管理は、神紀時代からこの島にいる管理女神・オネ様が担っている。
-    2000年以上の時を生きるオネ様は、今もこの天空の島を見守り続けている。
-  </p>
+  神紀時代から空に浮かび続けている、不思議な島。
+  <br>
+  かつては数多くの神々や天使たちが暮らしており、
+  神聖な存在が集う場所として知られていた。
+  <br>
+  昔は地上に近い位置に浮かんでいたが、望希時代以降、
+  長い年月をかけて少しずつ上昇していった。
+  <br>
+  現在では地上から遠く離れ、島の影が見える程度となっている。
+  <br>
+  静安時代を迎えた現在では、天使たちが主な住人となっている。
+  島の管理は、神紀時代からこの島にいる管理女神・オネ様が担っている。
+  2000年以上の時を生きるオネ様は、今もこの天空の島を見守り続けている。
+</p>
 
 <a href="residents.html#filma" class="country-link">
     住人を見る →
@@ -263,6 +366,168 @@ document.getElementById("back-to-top").addEventListener("click", function() {
   <h2>パンタシア国</h2>
   <p>かつて存在した幻の国。177年前、戦争に敗れて没落しました。</p>
 </section>
+
+
+<section class="history-section">
+
+  <div class="history-title">
+    <p>HISTORY</p>
+    <h2>時代の移り変わり</h2>
+  </div>
+
+  <!-- 神紀 -->
+  <div class="history-card">
+    <h3 style="color:#8b83b8;">神紀</h3>
+    <p>約1000年</p>
+    <div class="era-bar">
+      <span class="era-kishin" style="width:100%;"></span>
+    </div>
+
+    <p>
+      すでに世界そのものが存在しており、神々が暮らしていた時代。
+      <br>
+      神々はフィルマ島に住み、現在のように制度化された社会ではなく、
+      もっと自由で原始的な集まりだった可能性がある。
+      <br>
+      神々の数は現在よりも多く、今ではいなくなった神々も存在していた。
+      その理由は、それぞれ異なると考えられている。
+      <br>
+      神々の間には上下関係があり、力や役割、生まれなど、
+      複数の要素が序列に関係していた可能性がある。
+      <br>
+      この時代のフィルマ島は、現在よりも地上に近い位置にあった。
+      管理女神・オネ様も、当時はほかの神々と同じように自由に暮らしていた。
+    </p>
+  </div>
+
+  <!-- 原祖 -->
+  <div class="history-card">
+    <h3 style="color:#78956c;">原祖</h3>
+    <p>約500年</p>
+    <div class="era-bar">
+      <span class="era-genso" style="width:50%;"></span>
+    </div>
+
+    <p>
+      神々以外の種族や人々が、自然に生まれ始めた時代。
+      <br>
+      人間だけでなく、さまざまな種族が存在するようになった可能性がある。
+      <br>
+      神々と人々の交流は現在よりもずっと盛んで、
+      神々は尊敬や憧れの対象でありながら、身近な存在でもあった。
+      人々からは「天界の人達」のように認識されていたとも考えられる。
+      <br>
+      当時のフィルマ島は地上からも見えやすく、
+      神々が地上へ降りてくることも多かった。
+      <br>
+      また、この時代にはフィルマ島の管理という役割が生まれ、
+      オネ様が管理女神になったと考えられている。
+    </p>
+  </div>
+
+  <!-- 望希 -->
+  <div class="history-card">
+    <h3 style="color:#c6a65b;">望希</h3>
+    <p>約225年</p>
+    <div class="era-bar">
+      <span class="era-boki" style="width:22.5%;"></span>
+    </div>
+
+    <p>
+      コンソラトゥール国が建国され、地上の人々が自分たちの歴史を
+      本格的に築き始めた時代。
+      神々と人々の歴史が、少しずつ分かれ始めた時代でもある。
+      <br>
+      建国当初のコンソラトゥール国は海沿いに位置し、
+      すでにかなり大きな国だったと考えられている。
+      文化は西洋・ヨーロッパ風のものが強かった。
+      <br>
+      その後、各地域の気候や環境に合わせて文化が発展し、
+      西洋風・中華風・和風・雪国風などの特色が生まれていった。
+      こうした文化の違いは、住人たちの性格や気質にも
+      多少影響している可能性がある。
+      地域同士の関係は、基本的に良好である。
+      <br>
+      また、この時代以降、フィルマ島は長い年月をかけて
+      少しずつ上空へと昇っていった。
+      神々の力が関係している可能性もあると考えられている。
+    </p>
+
+    <div class="history-event">
+      <strong>望希元年 11月25日</strong>
+      <span>コンソラトゥール国 建国</span>
+    </div>
+  </div>
+
+  <!-- 戦記 -->
+  <div class="history-card">
+    <h3 style="color:#b96d69;">戦記</h3>
+    <p>約190年</p>
+    <div class="era-bar">
+      <span class="era-senki" style="width:19%;"></span>
+    </div>
+
+    <p>
+      コンソラトゥール国が、カーブース国・パンタシア国と
+      戦争をしていた時代。
+      <br>
+      パンタシア国はコンソラトゥール国によって滅ぼされた。
+      その後もカーブース国との戦争は続き、
+      最終的にコンソラトゥール国が勝利した。
+      <br>
+      敗戦したカーブース国は国として存続し、
+      後の静安時代にラブト国へと改名することになる。
+    </p>
+
+    <div class="history-event">
+      <strong>戦記元年 6月13日</strong>
+      <span>戦争開始</span>
+    </div>
+
+    <div class="history-event">
+      <strong>戦記14年目 12月21日</strong>
+      <span>パンタシア国 滅亡</span>
+    </div>
+
+    <div class="history-event">
+      <strong>戦記70年目 4月6日</strong>
+      <span>カーブース国が敗北。コンソラトゥール国が勝利。</span>
+    </div>
+
+    <div class="history-event">
+      <strong>戦記90年目 9月18日</strong>
+      <span>戦争終結</span>
+    </div>
+  </div>
+
+  <!-- 静安 -->
+  <div class="history-card">
+    <h3 style="color:#79a98b;">静安</h3>
+    <p>現在まで約100年</p>
+    <div class="era-bar">
+      <span class="era-seian" style="width:10%;"></span>
+    </div>
+
+    <p>
+      コンソラトゥール国の近代時代。
+      現在の世界につながる時代である。
+      <br>
+      神々と地上の人々の交流は、昔に比べて少なくなっている。
+      神様や天使の存在は広く知られているものの、
+      日常的に交流する機会は少ない。
+      <br>
+      望希時代以降に少しずつ上昇していったフィルマ島も、
+      現在では地上から遠く離れ、影が見える程度となっている。
+    </p>
+
+    <div class="history-event">
+      <strong>静安25年目</strong>
+      <span>カーブース国がラブト国に改名。</span>
+    </div>
+  </div>
+
+</section>
+
 
     <a href="index.html" class="back">トップページへ戻る</a>
 
