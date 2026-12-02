@@ -168,6 +168,62 @@
       font-size: 13px;
     }
 
+
+    /* 今月のお誕生日 */
+    .birthday-month-section {
+      width: min(92%, 850px);
+      margin: 0 auto 50px;
+      padding: 25px;
+      background: #fffaf4;
+      border: 1px solid #eadbd2;
+      border-radius: 18px;
+      box-shadow: 0 3px 10px rgba(140, 105, 90, 0.06);
+    }
+    .birthday-month-title { text-align: center; margin-bottom: 22px; }
+    .birthday-month-title p {
+      color: #bd9290; font-size: 11px; letter-spacing: 3px; margin: 0 0 6px;
+    }
+    .birthday-month-title h2 {
+      color: #805f5d; font-size: 21px; font-weight: 500;
+      letter-spacing: 3px; margin: 0;
+    }
+    .birthday-day-list { display: grid; gap: 13px; }
+    .birthday-day {
+      display: flex; align-items: center; gap: 18px;
+      padding: 14px 16px; background: rgba(255,255,255,0.72);
+      border: 1px solid #f0e4dc; border-radius: 13px;
+    }
+    .birthday-day-label {
+      flex: 0 0 48px; color: #b47d7d; font-size: 15px;
+      text-align: center; letter-spacing: 1px;
+    }
+    .birthday-people {
+      display: flex; flex: 1; flex-wrap: wrap; align-items: center;
+      gap: 13px 18px;
+    }
+    .birthday-person {
+      display: flex; align-items: center; gap: 8px;
+      color: #705958; text-decoration: none; font-size: 13px;
+      transition: opacity 0.2s;
+    }
+    .birthday-person:hover { opacity: 0.7; }
+    .birthday-person img {
+      width: 43px; height: 43px; object-fit: cover;
+      border-radius: 50%; border: 2px solid #f0deda;
+    }
+    .birthday-person span { text-decoration: none; }
+    .birthday-empty {
+      text-align: center; color: #9a8580; font-size: 13px; margin: 0;
+    }
+    @media (max-width: 600px) {
+      .birthday-month-section { padding: 22px 15px; }
+      .birthday-day { align-items: flex-start; gap: 10px; padding: 12px 10px; }
+      .birthday-day-label { flex-basis: 40px; padding-top: 12px; font-size: 13px; }
+      .birthday-people { gap: 11px 12px; }
+      .birthday-person { gap: 6px; font-size: 12px; }
+      .birthday-person img { width: 38px; height: 38px; }
+    }
+
     .town-heading {
       text-align: center;
       margin: 45px 0 30px;
@@ -481,7 +537,17 @@
 
   </section>
 
-  <section class="town-heading">
+  
+  <!-- 今月のお誕生日 -->
+  <section class="birthday-month-section" id="birthday-month-section">
+    <div class="birthday-month-title">
+      <p>THIS MONTH'S BIRTHDAYS</p>
+      <h2 id="birthday-month-heading">今月のお誕生日</h2>
+    </div>
+    <div class="birthday-day-list" id="birthday-day-list"></div>
+  </section>
+
+<section class="town-heading">
     <h2 id="passion">パシオン街 / PASSION</h2>
     <p>PASSION</p>
   </section>
@@ -727,35 +793,35 @@
   <p>桜のように美しいお嬢様</p>
 </a>
 
-    <div class="resident-card"
-         data-name="菊池 光司 キクチ コウジ"
-         data-birthday="9" data-age="28" data-height="181"
-         data-species="人間" data-gender="男"
-         data-origin="夢見街" data-job="料理人">
-      <img src="images/characters/yumemi/icons/コウジ.jpg" alt="菊池 光司">
-      <h3>菊池 光司</h3>
-      <p>こだわり派の料理人</p>
-    </div>
+    <a href="kouji.html" class="resident-card"
+   data-name="菊池 光司 キクチ コウジ"
+   data-birthday="9" data-age="28" data-height="181"
+   data-species="人間" data-gender="男"
+   data-origin="夢見街" data-job="料理人">
+  <img src="images/characters/yumemi/icons/コウジ.jpg" alt="菊池 光司">
+  <h3>菊池 光司</h3>
+  <p>こだわり派の料理人</p>
+</a>
 
-    <div class="resident-card"
-         data-name="荒井 風舞 アライ フウマ"
-         data-birthday="2" data-age="18" data-height="172"
-         data-species="人間" data-gender="男"
-         data-origin="夢見街" data-job="黒魔法">
-      <img src="images/characters/yumemi/icons/フウマ.jpg" alt="荒井 風舞">
-      <h3>荒井 風舞</h3>
-      <p>風使いの不器用クール</p>
-    </div>
+    <a href="fuuma.html" class="resident-card"
+   data-name="荒井 風舞 アライ フウマ"
+   data-birthday="2" data-age="18" data-height="172"
+   data-species="人間" data-gender="男"
+   data-origin="夢見街" data-job="黒魔法">
+  <img src="images/characters/yumemi/icons/フウマ.jpg" alt="荒井 風舞">
+  <h3>荒井 風舞</h3>
+  <p>風使いの不器用クール</p>
+</a>
 
-    <div class="resident-card"
-         data-name="朱膳寺 茜 シュゼンジ アカネ"
-         data-birthday="10" data-age="26" data-height=""
-         data-species="人間" data-gender="女"
-         data-origin="夢見街" data-job="小説の編集者">
-      <img src="images/characters/yumemi/icons/アカネ.jpg" alt="朱膳寺 茜">
-      <h3>朱膳寺 茜</h3>
-      <p>朱桜の編集者であり嫁</p>
-    </div>
+    <a href="akane.html" class="resident-card"
+     data-name="朱膳寺 茜 シュゼンジ アカネ"
+     data-birthday="10" data-age="26" data-height=""
+     data-species="人間" data-gender="女"
+     data-origin="夢見街" data-job="小説の編集者">
+  <img src="images/characters/yumemi/icons/アカネ.jpg" alt="朱膳寺 茜">
+  <h3>朱膳寺 茜</h3>
+  <p>朱桜の編集者であり嫁</p>
+</a>
 
     <div class="resident-card"
          data-name="神馬 榆 シンバ ニレ"
@@ -1116,6 +1182,428 @@
   </button>
 
   <script>
+
+    // 今月のお誕生日データ
+    const residentBirthdays = [
+  {
+    "month": 1,
+    "day": 1,
+    "name": "ブランシュ",
+    "image": "images/characters/passion/icons/ブランシュ.jpg",
+    "link": "blanche.html"
+  },
+  {
+    "month": 1,
+    "day": 7,
+    "name": "ミレーユ",
+    "image": "images/characters/passion/icons/ミレーユ.jpg",
+    "link": "mireille.html"
+  },
+  {
+    "month": 1,
+    "day": 13,
+    "name": "ルシス",
+    "image": "images/characters/passion/icons/ルシス.jpg",
+    "link": "lucis.html"
+  },
+  {
+    "month": 1,
+    "day": 19,
+    "name": "リモーネ",
+    "image": "images/characters/passion/icons/リモーネ.jpg",
+    "link": "limone.html"
+  },
+  {
+    "month": 1,
+    "day": 28,
+    "name": "ダイアナ",
+    "image": "images/characters/pamichi/icons/ダイアナ.jpg",
+    "link": "diana.html"
+  },
+  {
+    "month": 2,
+    "day": 6,
+    "name": "千鶴",
+    "image": "images/characters/yumemi/icons/チヅル.jpg",
+    "link": null
+  },
+  {
+    "month": 2,
+    "day": 9,
+    "name": "風舞",
+    "image": "images/characters/yumemi/icons/フウマ.jpg",
+    "link": null
+  },
+  {
+    "month": 2,
+    "day": 17,
+    "name": "アンドレイ",
+    "image": "images/characters/pamichi/icons/アンドレイ.jpg",
+    "link": null
+  },
+  {
+    "month": 3,
+    "day": 1,
+    "name": "ヤーコート",
+    "image": "images/characters/labuto/icons/ヤーコート.jpg",
+    "link": null
+  },
+  {
+    "month": 3,
+    "day": 1,
+    "name": "ハルアズ",
+    "image": "images/characters/labuto/icons/ハルアズ.jpg",
+    "link": null
+  },
+  {
+    "month": 3,
+    "day": 3,
+    "name": "桜綾",
+    "image": "images/characters/xiwan/icons/ヨウリン.jpg",
+    "link": "yorin.html"
+  },
+  {
+    "month": 3,
+    "day": 3,
+    "name": "クローリー",
+    "image": "images/characters/pamichi/icons/クローリー.jpg",
+    "link": null
+  },
+  {
+    "month": 3,
+    "day": 17,
+    "name": "ルイ",
+    "image": "images/characters/passion/icons/ルイ.jpg",
+    "link": "rui.html"
+  },
+  {
+    "month": 3,
+    "day": 25,
+    "name": "たま",
+    "image": "images/characters/yumemi/icons/タマ.jpg",
+    "link": null
+  },
+  {
+    "month": 4,
+    "day": 1,
+    "name": "桜",
+    "image": "images/characters/yumemi/icons/サクラ.jpg",
+    "link": "sakura.html"
+  },
+  {
+    "month": 4,
+    "day": 5,
+    "name": "京",
+    "image": "images/characters/yumemi/icons/ミヤコ.jpg",
+    "link": null
+  },
+  {
+    "month": 4,
+    "day": 20,
+    "name": "翠蘭",
+    "image": "images/characters/pamichi/icons/スイラン.jpg",
+    "link": null
+  },
+  {
+    "month": 4,
+    "day": 24,
+    "name": "白夜",
+    "image": "images/characters/yumemi/icons/ビャクヤ.jpg",
+    "link": null
+  },
+  {
+    "month": 5,
+    "day": 4,
+    "name": "榆",
+    "image": "images/characters/yumemi/icons/ニレ.jpg",
+    "link": null
+  },
+  {
+    "month": 5,
+    "day": 6,
+    "name": "シオン",
+    "image": "images/characters/passion/icons/シオン.jpg",
+    "link": "shion.html"
+  },
+  {
+    "month": 6,
+    "day": 3,
+    "name": "陽花",
+    "image": "images/characters/yumemi/icons/ヨウカ.jpg",
+    "link": null
+  },
+  {
+    "month": 6,
+    "day": 6,
+    "name": "ガリーナ",
+    "image": "images/characters/pamichi/icons/ガリーナ.jpg",
+    "link": null
+  },
+  {
+    "month": 6,
+    "day": 6,
+    "name": "メディ",
+    "image": "images/characters/anran/icons/メディ.jpg",
+    "link": "medi.html"
+  },
+  {
+    "month": 6,
+    "day": 10,
+    "name": "奏音",
+    "image": "images/characters/yumemi/icons/カナデ.jpg",
+    "link": null
+  },
+  {
+    "month": 7,
+    "day": 14,
+    "name": "光龙",
+    "image": "images/characters/xiwan/icons/グンロン.jpg",
+    "link": "gunlong.html"
+  },
+  {
+    "month": 7,
+    "day": 14,
+    "name": "雲嵐",
+    "image": "images/characters/xiwan/icons/ウンラン.jpg",
+    "link": "yunlan.html"
+  },
+  {
+    "month": 7,
+    "day": 18,
+    "name": "アオイ",
+    "image": "images/characters/passion/icons/アオイ.jpg",
+    "link": "aoi.html"
+  },
+  {
+    "month": 7,
+    "day": 18,
+    "name": "フェシー",
+    "image": "images/characters/passion/icons/フェシー.jpg",
+    "link": "fessy.html"
+  },
+  {
+    "month": 7,
+    "day": 19,
+    "name": "暁明",
+    "image": "images/characters/xiwan/icons/シァミン.jpg",
+    "link": "xiaoming.html"
+  },
+  {
+    "month": 7,
+    "day": 20,
+    "name": "海深",
+    "image": "images/characters/xiwan/icons/ハイシェン.jpg",
+    "link": "haishen.html"
+  },
+  {
+    "month": 7,
+    "day": 20,
+    "name": "リュンヌ",
+    "image": "images/characters/revry/icons/リュンヌ.jpg",
+    "link": null
+  },
+  {
+    "month": 8,
+    "day": 2,
+    "name": "紅花",
+    "image": "images/characters/xiwan/icons/ホンファ.jpg",
+    "link": "honghua.html"
+  },
+  {
+    "month": 8,
+    "day": 4,
+    "name": "瑠璃",
+    "image": "images/characters/yumemi/icons/ルリ.jpg",
+    "link": null
+  },
+  {
+    "month": 8,
+    "day": 8,
+    "name": "フォイユ",
+    "image": "images/characters/consolatour/icons/フォイユ.jpg",
+    "link": null
+  },
+  {
+    "month": 8,
+    "day": 11,
+    "name": "ボワレ",
+    "image": "images/characters/consolatour/icons/ボワレ.jpg",
+    "link": null
+  },
+  {
+    "month": 8,
+    "day": 12,
+    "name": "青蔚",
+    "image": "images/characters/xiwan/icons/チンウェイ.jpg",
+    "link": "qingwei.html"
+  },
+  {
+    "month": 8,
+    "day": 13,
+    "name": "麗霞",
+    "image": "images/characters/xiwan/icons/リーシャ.jpg",
+    "link": "lixia.html"
+  },
+  {
+    "month": 9,
+    "day": 9,
+    "name": "光司",
+    "image": "images/characters/yumemi/icons/コウジ.jpg",
+    "link": null
+  },
+  {
+    "month": 9,
+    "day": 20,
+    "name": "シエル",
+    "image": "images/characters/consolatour/icons/シエル.jpg",
+    "link": null
+  },
+  {
+    "month": 9,
+    "day": 29,
+    "name": "すず",
+    "image": "images/characters/yumemi/icons/スズ.jpg",
+    "link": null
+  },
+  {
+    "month": 10,
+    "day": 2,
+    "name": "茜",
+    "image": "images/characters/yumemi/icons/アカネ.jpg",
+    "link": null
+  },
+  {
+    "month": 10,
+    "day": 4,
+    "name": "レナ",
+    "image": "images/characters/filma/icons/レナ.jpg",
+    "link": null
+  },
+  {
+    "month": 10,
+    "day": 23,
+    "name": "ティアー",
+    "image": "images/characters/anran/icons/ティアー.jpg",
+    "link": null
+  },
+  {
+    "month": 10,
+    "day": 25,
+    "name": "エトワール",
+    "image": "images/characters/passion/icons/エトワール.jpg",
+    "link": "etoile.html"
+  },
+  {
+    "month": 10,
+    "day": 25,
+    "name": "楓",
+    "image": "images/characters/yumemi/icons/カエデ.jpg",
+    "link": null
+  },
+  {
+    "month": 10,
+    "day": 31,
+    "name": "ブリュレ",
+    "image": "images/characters/passion/icons/ブリュレ.jpg",
+    "link": "brule.html"
+  },
+  {
+    "month": 10,
+    "day": 31,
+    "name": "サージュ",
+    "image": "images/characters/revry/icons/サージュ.jpg",
+    "link": null
+  },
+  {
+    "month": 11,
+    "day": 3,
+    "name": "ネリア",
+    "image": "images/characters/passion/icons/ネリア.jpg",
+    "link": "neria.html"
+  },
+  {
+    "month": 11,
+    "day": 9,
+    "name": "ソレーユ",
+    "image": "images/characters/revry/icons/ソレーユ.jpg",
+    "link": null
+  },
+  {
+    "month": 11,
+    "day": 19,
+    "name": "朱桜",
+    "image": "images/characters/yumemi/icons/スオウ.jpg",
+    "link": "suou.html"
+  },
+  {
+    "month": 12,
+    "day": 25,
+    "name": "ノエル",
+    "image": "images/characters/pamichi/icons/ノエル.jpg",
+    "link": null
+  }
+];
+
+    // テストするときだけ数字を指定（例：3）。通常は null のままでOK
+    const birthdayTestMonth = null;
+    const birthdayMonth = birthdayTestMonth ?? (new Date().getMonth() + 1);
+
+    const birthdayHeading = document.getElementById("birthday-month-heading");
+    const birthdayDayList = document.getElementById("birthday-day-list");
+
+    birthdayHeading.textContent = `${birthdayMonth}月のお誕生日`;
+
+    const thisMonthBirthdays = residentBirthdays
+      .filter(person => person.month === birthdayMonth)
+      .sort((a, b) => a.day - b.day);
+
+    const birthdaysByDay = {};
+
+    thisMonthBirthdays.forEach(person => {
+      if (!birthdaysByDay[person.day]) birthdaysByDay[person.day] = [];
+      birthdaysByDay[person.day].push(person);
+    });
+
+    Object.entries(birthdaysByDay).forEach(([day, people]) => {
+      const dayRow = document.createElement("div");
+      dayRow.className = "birthday-day";
+
+      const dayLabel = document.createElement("div");
+      dayLabel.className = "birthday-day-label";
+      dayLabel.textContent = `${day}日`;
+      dayRow.appendChild(dayLabel);
+
+      const peopleList = document.createElement("div");
+      peopleList.className = "birthday-people";
+
+      people.forEach(person => {
+        const personElement = document.createElement(person.link ? "a" : "div");
+        personElement.className = "birthday-person";
+        if (person.link) personElement.href = person.link;
+
+        const icon = document.createElement("img");
+        icon.src = person.image;
+        icon.alt = person.name;
+
+        const name = document.createElement("span");
+        name.textContent = person.name;
+
+        personElement.appendChild(icon);
+        personElement.appendChild(name);
+        peopleList.appendChild(personElement);
+      });
+
+      dayRow.appendChild(peopleList);
+      birthdayDayList.appendChild(dayRow);
+    });
+
+    if (thisMonthBirthdays.length === 0) {
+      const emptyMessage = document.createElement("p");
+      emptyMessage.className = "birthday-empty";
+      emptyMessage.textContent = "今月がお誕生日の住人はいません。";
+      birthdayDayList.appendChild(emptyMessage);
+    }
+
     const cards = document.querySelectorAll(".resident-card");
 
     const searchName = document.getElementById("search-name");
