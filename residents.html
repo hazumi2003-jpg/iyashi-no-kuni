@@ -112,20 +112,48 @@
       box-shadow: 0 0 0 2px rgba(131, 170, 139, 0.12);
     }
 
-    .range-inputs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    /* 年齢・身長スライダー */
+.range-values {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #78977c;
+  font-size: 12px;
+}
 
-    .range-inputs input {
-      min-width: 0;
-    }
+.range-values strong {
+  color: #47775c;
+  font-size: 14px;
+}
 
-    .range-inputs span {
-      color: #78977c;
-      font-size: 13px;
-    }
+.range-control {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.range-control input[type="range"] {
+  width: 100%;
+  padding: 0;
+  margin: 3px 0;
+  accent-color: #57946d;
+  cursor: pointer;
+}
+
+.search-item .unknown-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #78977c;
+  cursor: pointer;
+}
+
+.search-item .unknown-option input {
+  width: auto;
+  margin: 0;
+  accent-color: #57946d;
+}
 
     .search-buttons {
       display: flex;
@@ -416,22 +444,42 @@
       </div>
 
       <div class="search-item">
-        <label>年齢</label>
-        <div class="range-inputs">
-          <input type="number" id="age-min" placeholder="下限" min="0">
-          <span>〜</span>
-          <input type="number" id="age-max" placeholder="上限" min="0">
-        </div>
-      </div>
+  <label>年齢</label>
+
+  <div class="range-values">
+    <span>下限：<strong id="age-min-value">0</strong>歳</span>
+    <span>上限：<strong id="age-max-value">2000</strong>歳</span>
+  </div>
+
+  <div class="range-control">
+    <input type="range" id="age-min" min="0" max="2000" value="0" step="10">
+<input type="range" id="age-max" min="0" max="2000" value="2000" step="10">
+  </div>
+
+  <label class="unknown-option">
+    <input type="checkbox" id="age-unknown" checked>
+    年齢不明も含める
+  </label>
+</div>
 
       <div class="search-item">
-        <label>身長（cm）</label>
-        <div class="range-inputs">
-          <input type="number" id="height-min" placeholder="下限" min="0">
-          <span>〜</span>
-          <input type="number" id="height-max" placeholder="上限" min="0">
-        </div>
-      </div>
+  <label>身長（cm）</label>
+
+  <div class="range-values">
+    <span>下限：<strong id="height-min-value">100</strong>cm</span>
+    <span>上限：<strong id="height-max-value">190</strong>cm</span>
+  </div>
+
+  <div class="range-control">
+    <input type="range" id="height-min" min="100" max="190" value="100" step="5">
+<input type="range" id="height-max" min="100" max="190" value="190" step="5">
+  </div>
+
+  <label class="unknown-option">
+    <input type="checkbox" id="height-unknown" checked>
+    身長不明も含める
+  </label>
+</div>
 
       <div class="search-item">
         <label for="search-species">種族</label>
@@ -1627,75 +1675,123 @@
     const searchName = document.getElementById("search-name");
     const searchBirthday = document.getElementById("search-birthday");
     const ageMin = document.getElementById("age-min");
-    const ageMax = document.getElementById("age-max");
-    const heightMin = document.getElementById("height-min");
-    const heightMax = document.getElementById("height-max");
-    const searchSpecies = document.getElementById("search-species");
-    const searchGender = document.getElementById("search-gender");
-    const searchOrigin = document.getElementById("search-origin");
-    const searchJob = document.getElementById("search-job");
+const ageMax = document.getElementById("age-max");
+const heightMin = document.getElementById("height-min");
+const heightMax = document.getElementById("height-max");
+
+const ageUnknown = document.getElementById("age-unknown");
+const heightUnknown = document.getElementById("height-unknown");
+
+const searchSpecies = document.getElementById("search-species");
+const searchGender = document.getElementById("search-gender");
+const searchOrigin = document.getElementById("search-origin");
+const searchJob = document.getElementById("search-job");
 
     const resultCount = document.getElementById("result-count");
     const noResults = document.getElementById("no-results");
 
     function searchResidents() {
-      const name = searchName.value.trim().toLowerCase();
-      const birthday = searchBirthday.value;
-      const minAge = ageMin.value === "" ? null : Number(ageMin.value);
-      const maxAge = ageMax.value === "" ? null : Number(ageMax.value);
-      const minHeight = heightMin.value === "" ? null : Number(heightMin.value);
-      const maxHeight = heightMax.value === "" ? null : Number(heightMax.value);
+  const name = searchName.value.trim().toLowerCase();
+  const birthday = searchBirthday.value;
 
-      let visibleCount = 0;
+  const minAge = Number(ageMin.value);
+  const maxAge = Number(ageMax.value);
+  const minHeight = Number(heightMin.value);
+  const maxHeight = Number(heightMax.value);
 
-      cards.forEach(card => {
-        const data = card.dataset;
+  let visibleCount = 0;
 
-        const age = data.age === "" ? null : Number(data.age);
-        const height = Number(data.height);
+  cards.forEach(card => {
+    const data = card.dataset;
 
-        const matches =
-          (!name || data.name.toLowerCase().includes(name)) &&
-          (!birthday || data.birthday === birthday) &&
-          (minAge === null || (age !== null && age >= minAge)) &&
-          (maxAge === null || (age !== null && age <= maxAge)) &&
-          (minHeight === null || height >= minHeight) &&
-          (maxHeight === null || height <= maxHeight) &&
-          (!searchSpecies.value || data.species === searchSpecies.value) &&
-          (!searchGender.value || data.gender === searchGender.value) &&
-          (!searchOrigin.value || data.origin === searchOrigin.value) &&
-          (!searchJob.value || data.job === searchJob.value);
+    const age = data.age === "" ? null : Number(data.age);
+    const height = data.height === "" ? null : Number(data.height);
 
-        card.hidden = !matches;
+    const matchesAge =
+      age === null
+        ? ageUnknown.checked
+        : age >= minAge && age <= maxAge;
 
-        if (matches) {
-          visibleCount++;
+    const matchesHeight =
+      height === null
+        ? heightUnknown.checked
+        : height >= minHeight && height <= maxHeight;
+
+    const matches =
+      (!name || data.name.toLowerCase().includes(name)) &&
+      (!birthday || data.birthday === birthday) &&
+      matchesAge &&
+      matchesHeight &&
+      (!searchSpecies.value || data.species === searchSpecies.value) &&
+      (!searchGender.value || data.gender === searchGender.value) &&
+      (!searchOrigin.value || data.origin === searchOrigin.value) &&
+      (!searchJob.value || data.job === searchJob.value);
+
+    card.hidden = !matches;
+
+    if (matches) {
+      visibleCount++;
+    }
+  });
+
+  resultCount.textContent =
+    visibleCount + "人の住人が見つかりました";
+
+  noResults.style.display =
+    visibleCount === 0 ? "block" : "none";
+}
+
+    // スライダーの数値表示を更新
+    function updateRangeValues() {
+      document.getElementById("age-min-value").textContent = ageMin.value;
+      document.getElementById("age-max-value").textContent = ageMax.value;
+      document.getElementById("height-min-value").textContent = heightMin.value;
+      document.getElementById("height-max-value").textContent = heightMax.value;
+    }
+
+    // 下限と上限が逆転しないようにする
+    function setupRange(minInput, maxInput) {
+      minInput.addEventListener("input", () => {
+        if (Number(minInput.value) > Number(maxInput.value)) {
+          maxInput.value = minInput.value;
         }
+        updateRangeValues();
       });
 
-      resultCount.textContent =
-        visibleCount + "人の住人が見つかりました";
-
-      noResults.style.display =
-        visibleCount === 0 ? "block" : "none";
+      maxInput.addEventListener("input", () => {
+        if (Number(maxInput.value) < Number(minInput.value)) {
+          minInput.value = maxInput.value;
+        }
+        updateRangeValues();
+      });
     }
+
+    setupRange(ageMin, ageMax);
+    setupRange(heightMin, heightMax);
+    updateRangeValues();
 
     document.getElementById("search-button")
       .addEventListener("click", searchResidents);
 
-    document.getElementById("reset-button")
+        document.getElementById("reset-button")
       .addEventListener("click", () => {
         searchName.value = "";
         searchBirthday.value = "";
-        ageMin.value = "";
-        ageMax.value = "";
-        heightMin.value = "";
-        heightMax.value = "";
+
+        ageMin.value = 0;
+        ageMax.value = 2000;
+        heightMin.value = 100;
+        heightMax.value = 190;
+
+        ageUnknown.checked = true;
+        heightUnknown.checked = true;
+
         searchSpecies.value = "";
         searchGender.value = "";
         searchOrigin.value = "";
         searchJob.value = "";
 
+        updateRangeValues();
         searchResidents();
       });
 
