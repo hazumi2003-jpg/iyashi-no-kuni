@@ -225,6 +225,71 @@ footer {
 html {
     scroll-behavior: smooth;
 }
+
+/* ILLUSTRATION GUIDE */
+.illustration-guide {
+    margin-top: 40px;
+    padding: 25px;
+    background: #F0F5EF;
+    border-radius: 18px;
+}
+
+.illustration-guide h2 {
+    color: #39734B;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.guide-colors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.guide-color {
+    text-align: center;
+    font-size: 12px;
+}
+
+.guide-color span {
+    display: block;
+    margin-bottom: 10px;
+    color: #39734B;
+    font-weight: bold;
+}
+
+.color-sample {
+    width: 100%;
+    height: 55px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.guide-color code {
+    color: #425C48;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .guide-colors {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-color {
+        display: grid;
+        grid-template-columns: 1fr 65px 90px;
+        align-items: center;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .guide-color span,
+    .color-sample {
+        margin: 0;
+    }
+}
+
 </style>
 </head>
 
@@ -268,6 +333,24 @@ html {
         </table>
     </div>
 
+</section>
+
+<section class="illustration-guide">
+  <h2>ILLUSTRATION GUIDE</h2>
+
+  <div class="guide-colors">
+    <div class="guide-color">
+      <span>HAIR COLOR</span>
+      <div class="color-sample" style="background: #704B26;"></div>
+      <code>#704B26</code>
+    </div>
+
+    <div class="guide-color">
+      <span>EYE COLOR</span>
+      <div class="color-sample" style="background: #187A3C;"></div>
+      <code>#187A3C</code>
+    </div>
+  </div>
 </section>
 
 <section class="section">
