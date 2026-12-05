@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蒼狐 瑠璃 | 癒しの国での日常</title>
+
+<style>
+:root {
+    --main: #65C2E5;
+    --light: #BCE7F5;
+    --pale: #EFFAFF;
+    --text: #426879;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background: #F7F7EF;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+header {
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.site-logo {
+    width: min(80%, 500px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin: 25px 0 40px;
+}
+
+.page-title h1 {
+    color: var(--main);
+    font-size: 30px;
+    margin-bottom: 0;
+}
+
+.page-title p {
+    color: #8AAEBE;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    align-items: start;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(50, 75, 95, 0.07);
+}
+
+.sheet {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+.profile-info h2 {
+    color: var(--main);
+    border-bottom: 2px solid var(--light);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #E8EDF0;
+    text-align: left;
+}
+
+th {
+    color: var(--main);
+    width: 32%;
+    font-weight: 600;
+}
+
+.section {
+    margin-top: 45px;
+}
+
+.section h2 {
+    color: var(--main);
+    border-left: 5px solid var(--main);
+    padding-left: 13px;
+    margin-bottom: 20px;
+}
+
+.intro, .voice {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(50, 75, 95, 0.05);
+}
+
+.voice {
+    background: var(--pale);
+    color: var(--main);
+    font-size: 18px;
+}
+
+.character-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.character-nav a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.character-nav .prev,
+.character-nav .back {
+    background: #EAF6FA;
+    color: #52798A;
+}
+
+.character-nav .back {
+    margin: 0;
+}
+
+.character-nav a:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+@media (max-width: 650px) {
+    .profile {
+        grid-template-columns: 1fr;
+    }
+
+    .sheet {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .page-title h1 {
+        font-size: 25px;
+    }
+
+    .character-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .character-nav a {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 14px;
+    }
+}
+
+/* TOPへ戻るボタン */
+#back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--main);
+    color: #FFFFFF;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ILLUSTRATION GUIDE */
+.illustration-guide {
+    margin-top: 40px;
+    padding: 25px;
+    background: #EFF8FC;
+    border-radius: 18px;
+}
+
+.illustration-guide h2 {
+    color: var(--main);
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.guide-colors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.guide-color {
+    text-align: center;
+    font-size: 12px;
+}
+
+.guide-color span {
+    display: block;
+    margin-bottom: 10px;
+    color: #52798A;
+    font-weight: bold;
+}
+
+.color-sample {
+    width: 100%;
+    height: 55px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.guide-color code {
+    color: #426879;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .guide-color {
+        display: grid;
+        grid-template-columns: 1fr 65px 90px;
+        align-items: center;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .guide-color span,
+    .color-sample {
+        margin: 0;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<button id="back-to-top" aria-label="ページの一番上へ戻る">
+    ↑
+</button>
+
+<script>
+document.getElementById("back-to-top").addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
+
+<header>
+    <img src="images/logo.png" alt="癒しの国での日常" class="site-logo">
+</header>
+
+<main>
+
+    <div class="page-title">
+        <h1>蒼狐 瑠璃</h1>
+        <p>SOKO RURI</p>
+    </div>
+
+    <section class="profile">
+        <div>
+            <img
+                src="images/characters/yumemi/sheets/main/ルリ.jpg"
+                alt="瑠璃のキャラクターシート"
+                class="sheet">
+        </div>
+
+        <div class="profile-info">
+            <h2>PROFILE</h2>
+
+            <table>
+                <tr><th>名前</th><td>蒼狐 瑠璃</td></tr>
+                <tr><th>モチーフ</th><td>瑠璃色</td></tr>
+                <tr><th>種族</th><td>狐族</td></tr>
+                <tr><th>年齢</th><td>16歳</td></tr>
+                <tr><th>身長</th><td>163cm</td></tr>
+                <tr><th>出身地</th><td>夢見街</td></tr>
+                <tr><th>誕生日</th><td>8月4日</td></tr>
+                <tr><th>役目</th><td>医学者志望・赤狐楓の弟子</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="illustration-guide">
+        <h2>ILLUSTRATION GUIDE</h2>
+
+        <div class="guide-colors">
+
+            <div class="guide-color">
+                <span>HAIR COLOR</span>
+                <div class="color-sample" style="background: #D6AE55;"></div>
+                <code>#D6AE55</code>
+            </div>
+
+            <div class="guide-color">
+                <span>EYE COLOR</span>
+                <div class="color-sample" style="background: #42C8ED;"></div>
+                <code>#42C8ED</code>
+            </div>
+
+            <div class="guide-color">
+                <span>IMAGE COLOR</span>
+                <div class="color-sample" style="background: #65C2E5;"></div>
+                <code>#65C2E5</code>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>INTRODUCTION</h2>
+        <div class="intro">
+            <p>蒼き狐の優秀な医学者志望。</p>
+            <p>赤狐楓の弟子として、日々医学の勉強に励んでいる。</p>
+            <p>天真爛漫で元気いっぱいな性格。</p>
+            <p>いつか素敵な医学者になり、たくさんの人を救いたいと思っている。</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>SAMPLE VOICE</h2>
+        <div class="voice">
+            「師匠さん〜。こっちが、あの薬剤だよねー？」
+        </div>
+    </section>
+
+    <div class="character-nav">
+        <a href="kanade.html" class="prev">← 前のキャラクター：夢藤 奏音</a>
+        <a href="residents.html" class="back">住人名鑑へ戻る</a>
+    </div>
+
+</main>
+
+<footer>
+    癒しの国での日常
+</footer>
+
+</body>
+</html>
