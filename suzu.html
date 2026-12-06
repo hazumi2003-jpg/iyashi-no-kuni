@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三宅 すず | 癒しの国での日常</title>
+
+<style>
+:root {
+    --main: #A83E4B;
+    --light: #D9A0A5;
+    --pale: #F8EEEE;
+    --text: #57434A;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background: #F7F7EF;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+header {
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.site-logo {
+    width: min(80%, 500px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin: 25px 0 40px;
+}
+
+.page-title h1 {
+    color: var(--main);
+    font-size: 30px;
+    margin-bottom: 0;
+}
+
+.page-title p {
+    color: #B9828A;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    align-items: start;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(50, 75, 95, 0.07);
+}
+
+.sheet {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+.profile-info h2 {
+    color: var(--main);
+    border-bottom: 2px solid var(--light);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #E8EDF0;
+    text-align: left;
+}
+
+th {
+    color: var(--main);
+    width: 32%;
+    font-weight: 600;
+}
+
+.section {
+    margin-top: 45px;
+}
+
+.section h2 {
+    color: var(--main);
+    border-left: 5px solid var(--main);
+    padding-left: 13px;
+    margin-bottom: 20px;
+}
+
+.intro, .voice {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(50, 75, 95, 0.05);
+}
+
+.voice {
+    background: var(--pale);
+    color: var(--main);
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+.character-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.character-nav a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.character-nav .prev,
+.character-nav .back {
+    background: #F3E5E7;
+    color: #79545C;
+}
+
+.character-nav .back {
+    margin: 0;
+}
+
+.character-nav .next {
+    background: var(--main);
+    color: white;
+}
+
+.character-nav a:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+#back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--main);
+    color: #FFFFFF;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ILLUSTRATION GUIDE */
+.illustration-guide {
+    margin-top: 40px;
+    padding: 25px;
+    background: #F8EEEE;
+    border-radius: 18px;
+}
+
+.illustration-guide h2 {
+    color: #A83E4B;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.guide-colors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.guide-color {
+    text-align: center;
+    font-size: 12px;
+}
+
+.guide-color span {
+    display: block;
+    margin-bottom: 10px;
+    color: #87545D;
+    font-weight: bold;
+}
+
+.color-sample {
+    width: 100%;
+    height: 55px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.guide-color code {
+    color: #57434A;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .profile {
+        grid-template-columns: 1fr;
+    }
+
+    .sheet {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .page-title h1 {
+        font-size: 25px;
+    }
+
+    .character-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .character-nav a {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .guide-colors {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-color {
+        display: grid;
+        grid-template-columns: 1fr 65px 90px;
+        align-items: center;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .guide-color span,
+    .color-sample {
+        margin: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="back-to-top" aria-label="ページの一番上へ戻る">
+    ↑
+</button>
+
+<script>
+document.getElementById("back-to-top").addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
+
+<header>
+    <img src="images/logo.png" alt="癒しの国での日常" class="site-logo">
+</header>
+
+<main>
+
+    <div class="page-title">
+        <h1>三宅 すず</h1>
+        <p>MIYAKE SUZU</p>
+    </div>
+
+    <section class="profile">
+        <div>
+            <img
+                src="images/characters/yumemi/sheets/main/スズ.png"
+                alt="すずのキャラクターシート"
+                class="sheet">
+        </div>
+
+        <div class="profile-info">
+            <h2>PROFILE</h2>
+
+            <table>
+                <tr><th>名前</th><td>三宅 すず</td></tr>
+                <tr><th>モチーフ</th><td>猫又・三毛猫</td></tr>
+                <tr><th>種族</th><td>三毛猫族（猫又）</td></tr>
+                <tr><th>年齢</th><td>100歳</td></tr>
+                <tr><th>身長</th><td>173cm</td></tr>
+                <tr><th>出身地</th><td>夢見街</td></tr>
+                <tr><th>誕生日</th><td>9月29日</td></tr>
+                <tr><th>職業</th><td>お面屋さんの店長</td></tr>
+                <tr><th>家族</th><td>三宅たま（妹）</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="illustration-guide">
+        <h2>ILLUSTRATION GUIDE</h2>
+
+        <div class="guide-colors">
+            <div class="guide-color">
+                <span>HAIR COLOR - BROWN</span>
+                <div class="color-sample" style="background: #8B593B;"></div>
+                <code>#8B593B</code>
+            </div>
+
+            <div class="guide-color">
+                <span>HAIR COLOR - LIGHT BROWN</span>
+                <div class="color-sample" style="background: #D5B58A;"></div>
+                <code>#D5B58A</code>
+            </div>
+
+            <div class="guide-color">
+                <span>HAIR COLOR - BLACK</span>
+                <div class="color-sample" style="background: #292522;"></div>
+                <code>#292522</code>
+            </div>
+
+            <div class="guide-color">
+                <span>EYE COLOR - YELLOW</span>
+                <div class="color-sample" style="background: #E8C84A;"></div>
+                <code>#E8C84A</code>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>INTRODUCTION</h2>
+        <div class="intro">
+            <p>夢見街でお面屋さんを営む、三毛猫族の女性。</p>
+            <p>お面屋さんの店長を務めており、本人も大のお面コレクター。</p>
+            <p>三宅たまの姉で、妹のことをとても可愛がっている。</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>SAMPLE VOICE</h2>
+        <div class="voice">
+            「今日のおすすめ？キュートな赤かしら。」
+        </div>
+    </section>
+
+    <div class="character-nav">
+        <a href="chizuru.html" class="prev">← 前のキャラクター：冬月 千鶴</a>
+        <a href="residents.html" class="back">住人名鑑へ戻る</a>
+    </div>
+
+</main>
+
+<footer>
+    癒しの国での日常
+</footer>
+
+</body>
+</html>

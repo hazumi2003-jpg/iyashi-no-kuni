@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赤狐 楓 | 癒しの国での日常</title>
+
+<style>
+:root {
+    --main: #B94735;
+    --light: #E8A09A;
+    --pale: #F9EAE6;
+    --base: #F3F0E9;
+    --text: #51453F;
+    --sub: #96877D;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--base);
+    color: var(--text);
+    line-height: 1.9;
+}
+
+header {
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.site-logo {
+    width: min(80%, 500px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+main {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin: 25px 0 35px;
+}
+
+.page-title h1 {
+    color: var(--main);
+    font-size: 30px;
+    margin-bottom: 0;
+}
+
+.page-title p {
+    color: var(--sub);
+    letter-spacing: 3px;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* CHARACTER SHEET */
+.sheet-card {
+    background: #E9E2D8;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(70, 55, 45, 0.08);
+}
+
+.sheet {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* SECTION */
+.section {
+    margin-top: 40px;
+}
+
+.section h2 {
+    color: var(--main);
+    border-left: 5px solid var(--main);
+    padding-left: 13px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.intro,
+.story {
+    background: #FFFFFF;
+    padding: 25px 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(70, 55, 45, 0.05);
+}
+
+.intro p {
+    margin: 0 0 12px;
+}
+
+.intro p:last-child {
+    margin-bottom: 0;
+}
+
+.story p {
+    margin: 0 0 18px;
+}
+
+.story p:last-child {
+    margin-bottom: 0;
+}
+
+/* ILLUSTRATION GUIDE */
+.illustration-guide {
+    margin-top: 40px;
+    padding: 25px;
+    background: var(--pale);
+    border-radius: 18px;
+}
+
+.illustration-guide h2 {
+    color: var(--main);
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.guide-colors {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.guide-color {
+    text-align: center;
+    font-size: 12px;
+}
+
+.guide-color span {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--main);
+    font-weight: bold;
+}
+
+.color-sample {
+    width: 100%;
+    height: 55px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.guide-color code {
+    color: #633A30;
+    font-size: 12px;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.gallery img:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* LIGHTBOX */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+@media (max-width: 650px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* CHARACTER NAV */
+.character-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.character-nav a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.character-nav .prev,
+.character-nav .back {
+    background: #F5E8E2;
+    color: #765448;
+}
+
+.character-nav .back {
+    margin: 0;
+}
+
+.character-nav .next {
+    background: var(--main);
+    color: white;
+}
+
+.character-nav a:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+/* BACK TO TOP */
+#back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--main);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .page-title h1 {
+        font-size: 25px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .sheet-card {
+        padding: 10px;
+    }
+
+    .intro,
+    .story {
+        padding: 20px;
+    }
+
+    .character-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .character-nav a {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 14px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-colors {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-color {
+        display: grid;
+        grid-template-columns: 1fr 65px 90px;
+        align-items: center;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .guide-color span,
+    .color-sample {
+        margin: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="back-to-top" aria-label="ページの一番上へ戻る">
+    ↑
+</button>
+
+<header>
+    <img src="images/logo.png" alt="癒しの国での日常" class="site-logo">
+</header>
+
+<main>
+
+    <div class="page-title">
+        <h1>赤狐 楓</h1>
+        <p>SEKIKO KAEDE</p>
+    </div>
+
+    <!-- CHARACTER SHEET -->
+    <section class="sheet-card">
+        <img
+            src="images/characters/yumemi/sheets/sub/カエデ.jpg"
+            alt="赤狐楓のキャラクターシート"
+            class="sheet">
+    </section>
+
+    <!-- ILLUSTRATION GUIDE -->
+    <section class="illustration-guide">
+        <h2>ILLUSTRATION GUIDE</h2>
+
+        <div class="guide-colors">
+            <div class="guide-color">
+                <span>HAIR COLOR</span>
+                <div class="color-sample" style="background: #D8BD83;"></div>
+                <code>#D8BD83</code>
+            </div>
+
+            <div class="guide-color">
+                <span>EYE COLOR</span>
+                <div class="color-sample" style="background: #C94A32;"></div>
+                <code>#C94A32</code>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section">
+        <h2>INTRODUCTION</h2>
+
+        <div class="intro">
+            <p>寂れ神社の守り主を務める、九尾の狐。</p>
+
+            <p>年齢は700歳。穏やかで優しい性格をしている。</p>
+
+            <p>蒼狐瑠璃の師匠でもあり、弟子を持っている。</p>
+
+            <p>長く生きているが、過去の話をすることはない。</p>
+        </div>
+    </section>
+
+    <!-- CHARACTER STORY -->
+    <section class="section">
+        <h2>CHARACTER STORY</h2>
+
+        <div class="story">
+            <p>時は神紀時代。彼女は、まだ名前もない土地にて、ただの狐として生きていた。</p>
+
+            <p>しかし、ある日の天空島からの眩い光に、気づいた時のことは、忘れられなかった。</p>
+
+            <p>あの光が、何なのか。ただそれだけで、過ごしていたが、<br>
+            あれから特に変わらない日々が続いてた中、ある声が聞こえて、<br>
+            その声をたどると小さな神社があった。</p>
+
+            <p>辺りは、変わっていたあの何も無い土地じゃなく、人々が増え、しかし謎に長生きした狐は、その声のもとにつられ、<br>
+            神社に入ると、『可愛い狐さんよ。これからはいい時代になるよ。きっとねその体じゃ、不便だから、これを授けるよ。』</p>
+
+            <p>そんな言葉と同時に、人々と同じ姿になった。</p>
+
+            <p>しかしこのあとは、戦記時代。荒れ狂う街中、この神社の中で、必死に願っていた。</p>
+
+            <p>「私に何か力をください。」と願った。</p>
+
+            <p>あのときと同じ声がして、古代の白魔法術を身に着けた。</p>
+
+            <p>静かになる夜のうちに、怪我をした人たちの場所に行き、<br>
+            静かに、その力で治してあげていた。</p>
+
+            <p>なぜなら、戦記時代の前に、望希時代に、とある事件があったから、人前では現れることが難しくなっていた。</p>
+
+            <p>でも、沢山の人の前では、やはり妖怪と言えど、古代の魔法と言えど、流石に疲れるものがあった。</p>
+
+            <p>優しすぎた彼女は、一時期、人前では倒れかけた。</p>
+
+            <p>その妖怪に気づいた人々は、すぐに「殺せ」と飛び掛かり、<br>
+            彼女は力のない体を起こし、必死に逃げた。</p>
+
+            <p>気づいたときにはこの神社にたどり着き、隠れた。</p>
+
+            <p>『おやおや、無茶はよくないよ。優しすぎたんだ。でも君は、いつかうまくやれる日が来るよ。今は認めてもらえなくてもね。』そんなまたあの声がして、涙を流した日があった。</p>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+<section class="section">
+    <h2>GALLERY</h2>
+
+    <div class="gallery">
+        <img
+            src="images/characters/yumemi/gallery/kaede/kaede_01.jpg"
+            alt="赤狐楓のイラスト"
+            onclick="openLightbox(this.src)">
+    </div>
+</section>
+
+    <!-- CHARACTER NAV -->
+    <div class="character-nav">
+        <a href="ruri.html" class="prev">← 前のキャラクター：蒼狐 瑠璃</a>
+        <a href="residents.html" class="back">住人名鑑へ戻る</a>
+        <a href="chizuru.html" class="next">次のキャラクター：冬月 千鶴 →</a>
+    </div>
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-image" src="" alt="赤狐楓のイラスト">
+</div>
+
+<footer>
+    癒しの国での日常
+</footer>
+
+<script>
+function openLightbox(src) {
+    document.getElementById("lightbox-image").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+document.getElementById("back-to-top").addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
+
+</body>
+</html>
